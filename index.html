@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Student Management</h1>
+                <p>Manage your student records easily.</p>
+            </div>
+            <span class="admin">Admin Panel</span>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Courses</h3>
+                <h2 id="totalCourses">0</h2>
+            </div>
+        </section>
+
+        <!-- Add Student Form -->
+        <section class="form-section">
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+                    <div>
+                        <label>Student Name</label>
+                        <input type="text" id="name"
+                            placeholder="Enter student name" required>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <input type="email" id="email"
+                            placeholder="Enter email" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone"
+                            placeholder="Enter phone number" required>
+                    </div>
+
+                    <div>
+                        <label>Course</label>
+                        <select id="course" required>
+                            <option value="">Select Course</option>
+                            <option value="BSc IT">BSc IT</option>
+                            <option value="BSc CS">BSc CS</option>
+                            <option value="BCom">BCom</option>
+                            <option value="BMS">BMS</option>
+                            <option value="BA">BA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Add Student
+                </button>
+
+                <button type="button" id="cancelBtn"
+                    class="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Student Table -->
+        <section class="table-section">
+
+            <div class="table-heading">
+                <h2>Student Records</h2>
+                <input type="text" id="search"
+                    placeholder="Search student...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage">No students added yet.</p>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
